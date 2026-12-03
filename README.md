@@ -130,9 +130,9 @@ python train.py --data-dir ../data/dataset --epochs 20 --arch resnet50
 - **Backend:** FastAPI, SQLAlchemy, SQLite
 - **ML:** PyTorch, ResNet50 (AI Hub 노지 작물 질병 진단 데이터셋)
 
-고추·무·배추 병해 6종 + 정상 3종의 9클래스를 분류합니다. 기본 경로 체크포인트는 기존 ResNet50/224이며 SHA256은 [MODEL_SPEC](docs/MODEL_SPEC.md)에 기록했습니다. 기존 원본 평가의 val 94.7% / test 93.1%는 분할 중복이 확인된 과거 결과입니다.
+고추·무·배추 병해 6종 + 정상 3종 + 기타(판별 불가)의 10클래스를 분류합니다. 서버는 2026-11-06부터 ResNet50 10클래스·입력 448px 모델(`full512_resnet50_448_other10_v1`)을 씁니다. 백엔드는 기타 클래스가 없는 9클래스 체크포인트도 읽을 수 있고, 저장소 기본 경로 `ml/checkpoints/best_model.pth`의 파일은 예전 ResNet50/9클래스/224입니다(SHA256은 [MODEL_SPEC](docs/MODEL_SPEC.md)). 기존 원본 평가의 val 94.7% / test 93.1%는 분할 중복이 확인된 과거 결과입니다.
 
-최신 별도 256 미세조정 후보의 val 4,070장 결과는 정확도 99.5823% / Macro F1 0.962436입니다. 무노균병 재현율이 저하되어 서비스 교체를 보류했고 독립 test 결과는 없습니다. [최신 보고서](report/AI_모델_개선_보고서_20261006.md)를 참고하세요.
+촬영 작업자 단위로 나눈 시험셋(11,434장, 학습에 쓰지 않은 작업자)에서 448px 모델은 정확도 98.7% / Macro F1 0.917입니다(256px 기준선 98.0% / 0.899). 가장 약한 무검은무늬병은 재현율 54.2%로, 라벨 품질 문제로 분석했습니다. 자세한 내용은 [CNN 보고서](https://hs-cropy.github.io/qwen_cnn/cnn-report.html)와 [10월 보고서](report/AI_모델_개선_보고서_20261006.md)를 참고하세요. 브라우저 오프라인 진단(ONNX)은 아직 256px 모델입니다.
 
 목표 단말은 Orange Pi 5 Plus/RK3588/RAM 16GB입니다. Qwen/RKLLM·STT/TTS·CNN 양자화·보드 실측은 개발·검증 예정이며 현재 스마트폰은 웹 클라이언트입니다.
 
