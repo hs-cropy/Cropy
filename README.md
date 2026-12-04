@@ -41,6 +41,14 @@
 | 05 | [테스트 계획서 및 결과 보고서](docs/deliverables/05_테스트_계획서_및_결과_보고서.pdf) | 테스트 계획, 자동 테스트·현장 테스트 결과, 결함 |
 | 06 | [배포 및 통합 가이드](docs/deliverables/06_배포_및_통합_가이드.pdf) | 운영 서버·시연용 노트북·Orange Pi 단말 배포 |
 
+## 관련 저장소
+
+| 저장소 | 내용 |
+| --- | --- |
+| [hs-cropy/Cropy](https://github.com/hs-cropy/Cropy) | 서비스 전체 코드(웹앱·백엔드·모델·음성·단말)와 개발 문서 6종 — 이 저장소 |
+| [hs-cropy/qwen_cnn](https://github.com/hs-cropy/qwen_cnn) | [기능 선택 LLM 학습 보고서](https://hs-cropy.github.io/qwen_cnn/) · [CNN 병해 진단 모델 연구 보고서](https://hs-cropy.github.io/qwen_cnn/cnn-report.html) (GitHub Pages) |
+| [hs-cropy/locallife-api-docs](https://github.com/hs-cropy/locallife-api-docs) | [백엔드 API 문서](https://hs-cropy.github.io/locallife-api-docs/api-docs.html) · [Swagger UI](https://hs-cropy.github.io/locallife-api-docs/swagger.html) (GitHub Pages) |
+
 ## 팀원별 기여
 
 <!-- contributions:start -->
